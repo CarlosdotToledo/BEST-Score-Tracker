@@ -1,4 +1,4 @@
-import streamlit as stgit
+import streamlit as st
 total_score=0
 st.write("Hello welcome to the score sheet. This is made to calculate our scores during both practice and matches."+"   Best of luck -Carlos")
 
