@@ -1,6 +1,22 @@
 import streamlit as st
-total_score=0
-st.write("Hello welcome to the score sheet. This is made to calculate our scores during both practice and matches."+"   Best of luck -Carlos")
+st.set_page_config(
+    page_title="BEST Robotics Score Calculator",
+    page_icon="🤖",
+)#makes it a litttle bit more fun and adds a robot emoji to the tab
+
+total_score = 0 #part of the actual code
+
+st.title("🤖 BEST Robotics Score Calculator")
+
+st.markdown("""
+### Match Scoring System
+
+Use this tool to quickly calculate scores during practice and competition matches.
+
+*Created by Carlos Toledo*
+""")
+
+st.divider()
 
 heating_plates = st.number_input("how many plates were on the warmer?: ", min_value=0, step=1)
 if heating_plates > 0:
@@ -77,20 +93,23 @@ if ingredients_dropped := st.checkbox("did we drop any ingredients?:", value=Fal
     lettuce_dropped = st.checkbox("did we drop the lettuce? (yes/no) (y/n): ", value=False)
     if lettuce_dropped == True:
         total_score += 5  # Assuming each dropped lettuce plate adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    tomatoe_dropped = st.checkbox("did we drop the tomatoes?:", value=False)
-    if tomatoe_dropped == True:
-        total_score += 5  # Assuming  tomatoe adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    grain_dropped = st.checkbox("did we drop the grains?:", value=False)
+    tomato_dropped = st.checkbox("did we drop the tomatoes?:", value=False)
+    if tomato_dropped == True:
+        total_score += 5  # Assuming  tomato adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+    grain_dropped = st.checkbox("did we drop all the bread including on top?:", value=False)
     if grain_dropped == True:
         total_score += 5  # Assuming grain adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    protein_dropped = st.checkbox("did we drop the protein?:", value=False)
-    if protein_dropped == True:
-        total_score += 5  # Assuming protein  adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    dairy_dropped = st.checkbox("did we drop the dairy?:", value=False)
-    if dairy_dropped == True:
-        total_score += 5  # Assuming  dairy adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+    fridge_ingredients = st.checkbox("did we drop all fridge ingredients?:", value=False)
+    if fridge_ingredients == True:
+        total_score += 5  # Assuming fridge ingredients adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+    drone_pulled = st.checkbox("did we pull the drone to the tape?:", value=False)
+    if drone_pulled == True:
+        total_score += 5  # Assuming drone pull adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
     water_dropped = st.checkbox("did we drop the water?:", value=False)
     if water_dropped == True:
         total_score += 5  # Assuming water adds 5 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-st.write(f"Total score: {total_score}")
+st.metric(
+    label="🏆 Total Score",#prettier than previous text
+    value=total_score
+)
