@@ -1,27 +1,45 @@
 import streamlit as st
 import pandas as pd
 from datetime import datetime
+import requests
 st.set_page_config(
-    page_title="BEST Robotics Score Calculator",
+    page_title="BEST Robotics Byte to Bite Score Calculator",
     page_icon="🤖",
-)#makes it a litttle bit more fun and adds a robot emoji to the tab
+)#makes it a litttle bit more fun and adds a little robot icon to the tab
 
 total_score = 0 #part of the actual code
 
-st.title("🤖 BEST Robotics Score Calculator")
+st.title("🤖 BEST Robotics Byte to Bite Score Calculator")
 
 st.markdown("""
 ### Match Scoring System
 
 Use this tool to quickly calculate scores during practice and competition matches.
 
-*Created by Carlos Toledo*
+*Created by Carlos Toledo, LECHS BEST #2414*
 """)
 
 st.divider()
+
+WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx-b-vKv-6MKPKWYSR1guJr4Jng2TJYeXyHUVi8BJ-ADTnGWShwlU0E9qxdhJFmNCneDg/exec"
+
+# 1. Load both tabs from Google Sheets into tables (DataFrames)
+response = requests.get(WEB_APP_URL).json()
+
+scores_holder = response["scores"]
+df = pd.DataFrame(scores_holder[1:], columns=scores_holder[0]) if len(scores_holder) > 1 else pd.DataFrame()
+
+teams_holder = response["teams"]
+teams_df = pd.DataFrame(teams_holder[1:], columns=teams_holder[0]) if len(teams_holder) > 1 else pd.DataFrame(columns=["Team_ID", "password"])
+# 2. Ask for Team Number
+
+
 col1, col2 = st.columns(2)
 with col1:
-    driver = st.selectbox ("driver:",["Caleb", "Carlos", "Jimmy", "Hunter"])
+    driver = st.text_input("Driver name:", placeholder="enter driver name here")
+    driver = driver.strip()  # Remove leading/trailing whitespace
+    driver = driver.upper()  # Convert to uppercase for consistency
+    driver = driver if driver else "Unknown Driver"  # Default to "Unknown Driver" if empty
 with col2:
     game_type= st.selectbox("Game type:", ["practice", "qualifiers", "semifinals", "finals", "website test"])
 #HEATING PLATES   
@@ -111,7 +129,7 @@ if independent_water > 0:
    total_score += on_robot_field_independent_water * 4  # Assuming each independent water is worth 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 #INGREDIENTS DROPPED
 if ingredients_dropped := st.checkbox("did we drop any ingredients?:", value=False):
-    lettuce_dropped = st.checkbox("did we drop the lettuce? (yes/no) (y/n): ", value=False)
+    lettuce_dropped = st.checkbox("did we drop the lettuce?: ", value=False)
     if lettuce_dropped == True:
         total_score += 4  #   dropped lettuce  adds 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
     tomato_dropped = st.checkbox("did we drop the tomatoes?:", value=False)
@@ -134,22 +152,35 @@ st.metric(
     label="🏆 Total Score",#prettier than previous text
     value=total_score
 )
+notes = st.text_area("notes (optional):", placeholder="enter any notes here")
 
-import requests
-from datetime import datetime
+Team = st.number_input("Enter your team number (or name/both):", min_value=1, step=1, format="%d")
+matching_team = teams_df[teams_df["Team_ID"] == Team]
 
-
-WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx-b-vKv-6MKPKWYSR1guJr4Jng2TJYeXyHUVi8BJ-ADTnGWShwlU0E9qxdhJFmNCneDg/exec"
-# 1. Read existing rows from Google Sheets
-response = requests.get(WEB_APP_URL).json()
-if len(response) > 1:
-    df = pd.DataFrame(response[1:], columns=response[0])
-    df["Total Points"] = pd.to_numeric(df["Total_Points"])
+# 3. Login (if registered) OR Sign Up (if new)
+if not matching_team.empty:
+    saved_pw = str(matching_team.iloc[0]["password"])
+    entered_pw = st.text_input("Enter your team password:", type="password")
+    if entered_pw != saved_pw:
+        if entered_pw:
+            st.error("❌ Wrong password.")
+        st.stop()
 else:
-    df = pd.DataFrame(columns=["Time", "Driver", "Game_Type", "Total_Points"])
+    st.info(f"🆕 Team {Team} is not registered yet. Create a password below:")
+    new_pw = st.text_input("Create team password:", type="password")
+    if st.button("Register Team"):
+        if new_pw:
+            requests.post(WEB_APP_URL, json={"action": "register", "Team_ID": Team, "password": new_pw})
+            st.success("✅ Registered! Logging you in...")
+            st.rerun()
+        else:
+            st.warning("Please enter a password.")
+    st.stop()
+
+st.success(f"✅ Logged in as Team #{Team}")
 
 # 2. Save button
-if st.button("💾 Save Match Score to Google Sheets", type="primary", use_container_width=True):
+if st.button("💾 click here to save, and see your results", type="primary", use_container_width=True):
     payload = {
         "Time": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "Driver": driver,
@@ -160,6 +191,8 @@ if st.button("💾 Save Match Score to Google Sheets", type="primary", use_conta
         "on_balance": in_balance_buffet,
         "in_quality_check": in_quality_check,
         "in_dine_tables": in_dine_tables,
+        "Team": Team,
+        "Notes": notes,
     }
     requests.post(WEB_APP_URL, json=payload)
     st.success(f"Saved {game_type} score for {driver} to Google Sheets!")
@@ -167,23 +200,34 @@ if st.button("💾 Save Match Score to Google Sheets", type="primary", use_conta
 
 # 3. Practice vs. Match Progress Graph
 if not df.empty:
+    my_df = df[df["Team"] == Team]
     st.divider()
     st.subheader("📈 Driver Progress: Practice vs. Match")
-    df["Series"] = df["Driver"] + " (" + df["Game_Type"] + ")"
-    df["Run"] = df.groupby("Series").cumcount() + 1
-    chart_data = df.pivot(index="Run", columns="Series", values="Total_Points")
+    my_df["Series"] = my_df["Driver"] + " (" + my_df["Game_Type"] + ")"
+    my_df["Run"] = my_df.groupby("Series").cumcount() + 1
+    chart_data = my_df.pivot(index="Run", columns="Series", values="Total_Points")
     st.line_chart(chart_data)
+    st.divider()
+    st.subheader(f"📊 Average Scores for {game_type} ignoring lowest score")
+    # 1. Filter the data for just the selected game_type
+    filtered_df = df[df["Game_Type"] == game_type]
+
+    # 2. Sort scores highest-to-lowest and drop the single lowest score ([:-1])
+    scores_without_lowest = filtered_df["Total_Points"].sort_values(ascending=False)[:-1]
+
+# 3. Calculate the average and display it
+    avg_score = scores_without_lowest.mean()
+    st.metric(label="Average Score", value=f"{avg_score:.2f}")
+
 st.divider()
-st.subheader(f"📊 Average Scores for {game_type} ignoring lowest score")
-# 1. Filter the data for just the selected game_type
-filtered_df = df[df["Game_Type"] == game_type]
 
-# 2. Sort scores highest-to-lowest and drop the single lowest score ([:-1])
-scores_without_lowest = filtered_df["Total_Points"].sort_values(ascending=False)[:-1]
-
-# 3. Calculate the average and display the metric
-avg_score = scores_without_lowest.mean()
-st.metric(label="Average Score", value=f"{avg_score:.2f}")
-
-st.divider()
-st.write("Quick link to the Google Sheet: [https://docs.google.com/spreadsheets/d/1pakLMU-jnfT6w1yUPBD6ftvaB8_4AY6Kb_uWsMoj1HA/edit?usp=sharing")
+if Team == 2414:
+   st.subheader (f"Legacy VS other teams {game_type} scores")
+   mode_df = df[df["Game_Type"] == game_type] 
+   team_avgs = mode_df.groupby("Team")["Total_Points"].apply(
+       lambda s: s.sort_values(ascending=False)[:-1].mean()
+       if len(s) > 1
+       else s.mean()
+   )
+   st.bar_chart(team_avgs, x_label="Team", y_label="Average Score")
+st.write("Built by Team 2414 (Legacy) for BEST teams — individual logs stay private to your team passcode, and aggregate tournament averages help benchmark the field.")
