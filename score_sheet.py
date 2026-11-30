@@ -80,7 +80,7 @@ if on_robot_field > 0:
 in_balance_buffet = st.number_input("how many plates were on the balance buffet?: ", min_value=0, step=1)
 if in_balance_buffet > 0:
     in_balance_buffet_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_balance_buffet_salad")
-    total_score += in_balance_buffet_salad * 30  #  each salad plate is worth 30 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    total_score += in_balance_buffet_salad * 25  #  each salad plate is worth 30 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     in_balance_buffet_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="in_balance_buffet_pizza")
     total_score += in_balance_buffet_pizza * 45  # Assuming each pizza plate is worth 35 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -94,7 +94,7 @@ if in_balance_buffet > 0:
 in_dine_tables = st.number_input("any plates on the dine tables?: ", min_value=0, step=1, key="in_dine_table")
 if in_dine_tables > 0:
     in_dine_tables_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_dine_tables_salad")
-    total_score += in_dine_tables_salad * 50  #  each salad plate is worth 50 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    total_score += in_dine_tables_salad * 60  #  each salad plate is worth 50 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     in_dine_tables_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="in_dine_tables_pizza")
     total_score += in_dine_tables_pizza * 80  # Assuming each pizza plate is worth 80 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -104,6 +104,8 @@ if in_dine_tables > 0:
 
     in_dine_tables_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_dine_tables_water")
     total_score += in_dine_tables_water * 12  # Assuming each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+    if not (in_dine_tables_salad + in_dine_tables_pizza + in_dine_tables_sandwich) == in_dine_tables:
+        st.write("the total amount of plates on the dine tables does not match the total amount of plates entered for each type. Please check your inputs.")
 #QUALITY CHECK
 in_quality_check = st.number_input("how many plates were in the quality check?: ", min_value=0, step=1)
 if in_quality_check > 0:
@@ -117,7 +119,7 @@ if in_quality_check > 0:
     total_score += in_quality_check_sandwich * 25  # Assuming each sandwich plate is worth 25 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     in_quality_check_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_quality_check_water")
-    total_score += in_quality_check_water * 2  # Assuming each water plate is worth 2 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+    total_score += in_quality_check_water * 6  # Assuming each water plate is worth 2 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
     if not (in_quality_check_salad + in_quality_check_pizza + in_quality_check_sandwich) == in_quality_check:
             st.write("the total amount of plates in the quality check does not match the total amount of plates entered for each type. Please check your inputs.")
 #RANDOM INDEPENDENT WATER
@@ -127,6 +129,8 @@ if independent_water > 0:
    total_score += qca_independent_water * 2  #  each independent water is worth 2 points 
    on_robot_field_independent_water = st.number_input("how many were ALONE on the robot or in the field?: ", min_value=0, step=1, key="on_robot_field_independent_water")
    total_score += on_robot_field_independent_water * 4  # Assuming each independent water is worth 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
+   if not qca_independent_water + on_robot_field_independent_water == independent_water:
+         st.write("the total amount of independent waters does not match the total amount of independent waters entered for each location. Please check your inputs.")
 #INGREDIENTS DROPPED
 if ingredients_dropped := st.checkbox("did we drop any ingredients?:", value=False):
     lettuce_dropped = st.checkbox("did we drop the lettuce?: ", value=False)
