@@ -166,7 +166,7 @@ if not matching_team.empty:
             st.error("❌ Wrong password.")
         st.stop()
 else:
-    st.info(f"🆕 Team {Team} is not registered yet. Create a password below:")
+    st.info(f"🆕 Team {Team} is not registered yet.  Create a password below to acces your graphs:")
     new_pw = st.text_input("Create team password:", type="password")
     if st.button("Register Team"):
         if new_pw:
