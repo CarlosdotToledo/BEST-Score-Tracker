@@ -155,7 +155,7 @@ st.metric(
 notes = st.text_area("notes (optional):", placeholder="enter any notes here")
 
 Team = st.text_input("Enter your team number (or name/both):", placeholder="enter name and/or team number here")
-matching_team = teams_df[teams_df["Team_ID"] == Team]
+matching_team = teams_df[teams_df["Team_ID"].astype(str) == Team]
 
 # 3. Login (if registered) OR Sign Up (if new)
 if not matching_team.empty:
@@ -200,7 +200,7 @@ if st.button("💾 click here to save, and see your results", type="primary", us
 
 # 3. Practice vs. Match Progress Graph
 if not df.empty:
-    my_df = df[df["Team"] == Team]
+    my_df = df[df["Team"].astype(str) == Team]
     st.divider()
     st.subheader("📈 Driver Progress: Practice vs. Match")
     my_df["Series"] = my_df["Driver"] + " (" + my_df["Game_Type"] + ")"
@@ -221,7 +221,7 @@ if not df.empty:
 
 st.divider()
 
-if Team == 2414:
+if Team == "2414":
    st.subheader (f"Legacy VS other teams {game_type} scores")
    mode_df = df[df["Game_Type"] == game_type] 
    team_avgs = mode_df.groupby("Team")["Total_Points"].apply(
