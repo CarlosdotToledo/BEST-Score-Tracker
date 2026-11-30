@@ -154,7 +154,7 @@ st.metric(
 )
 notes = st.text_area("notes (optional):", placeholder="enter any notes here")
 
-Team = st.number_input("Enter your team number (or name/both):", min_value=1, step=1, format="%d")
+Team = st.text_input("Enter your team number (or name/both):", placeholder="enter name and/or team number here")
 matching_team = teams_df[teams_df["Team_ID"] == Team]
 
 # 3. Login (if registered) OR Sign Up (if new)
