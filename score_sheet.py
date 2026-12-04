@@ -23,9 +23,11 @@ st.divider()
 
 WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx-b-vKv-6MKPKWYSR1guJr4Jng2TJYeXyHUVi8BJ-ADTnGWShwlU0E9qxdhJFmNCneDg/exec"
 
-# 1. Load both tabs from Google Sheets into tables (DataFrames)
-response = requests.get(WEB_APP_URL).json()
-
+@st.cache_data(ttl=60)
+def fetch_sheet_data(WEB_APP_URL):
+    response = requests.get(WEB_APP_URL).json()
+    return response
+response = fetch_sheet_data(WEB_APP_URL)
 scores_holder = response["scores"]
 df = pd.DataFrame(scores_holder[1:], columns=scores_holder[0]) if len(scores_holder) > 1 else pd.DataFrame()
 
@@ -34,16 +36,18 @@ teams_df = pd.DataFrame(teams_holder[1:], columns=teams_holder[0]) if len(teams_
 # 2. Ask for Team Number
 
 
-col1, col2 = st.columns(2)
+col1, col2, col3 = st.columns(3)
 with col1:
     driver = st.text_input("Driver name:", placeholder="enter driver name here")
     driver = driver.strip()  # Remove leading/trailing whitespace
     driver = driver.upper()  # Convert to uppercase for consistency
     driver = driver if driver else "Unknown Driver"  # Default to "Unknown Driver" if empty
 with col2:
-    game_type= st.selectbox("Game type:", ["practice", "qualifiers", "semifinals", "finals", "website test"])
+    game_type= st.selectbox("Game type:", ["practice", "qualifiers", "semifinals","wildcard", "finals", "website test"])
+with col3:
+    Quadrant = st.selectbox("what color quadrant?:", ["Idk😕", "red🔴 ", "blue🔵", "green🟢", "yellow🟡"])
 #HEATING PLATES   
-heating_plates = st.number_input("how many plates were on the warmer?: ", min_value=0, step=1)
+heating_plates = st.number_input("HOW MANY PLATES WERE ON THE WARMER?: ", min_value=0, step=1)
 if heating_plates > 0:
     heating_plates_salad = st.number_input("how many were salad?: ", min_value=0, step=1)
     total_score = heating_plates_salad * 15  # Assuming each salad plate is worth 15 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -60,7 +64,7 @@ if heating_plates > 0:
     if not (heating_plates_salad + heating_plates_pizza + heating_plates_sandwich) == heating_plates:
         st.write("the total amount of plates on the warmer does not match the total amount of plates entered for each type. Please check your inputs.")
 #ON ROBOT OR IN FIELD
-on_robot_field = st.number_input("how many plates were on the robot or in the field?: ", min_value=0, step=1)
+on_robot_field = st.number_input("HOW MANY PLATES WERE ON THE ROBOT OR IN THE FIELD?: ", min_value=0, step=1)
 if on_robot_field > 0:
     on_robot_field_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="on_robot_field_salad")
     total_score += on_robot_field_salad * 10  #  each salad plate is worth 10 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -77,7 +81,7 @@ if on_robot_field > 0:
     if not (on_robot_field_salad + on_robot_field_pizza + on_robot_field_sandwich) == on_robot_field:
         st.write("the total amount of plates on the robot or in the field does not match the total amount of plates entered for each type. Please check your inputs.")
 #BALANCE BUFFET
-in_balance_buffet = st.number_input("how many plates were on the balance buffet?: ", min_value=0, step=1)
+in_balance_buffet = st.number_input("HOW MANY PLATES WERE ON THE BALANCE BUFFET?: ", min_value=0, step=1)
 if in_balance_buffet > 0:
     in_balance_buffet_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_balance_buffet_salad")
     total_score += in_balance_buffet_salad * 25  #  each salad plate is worth 30 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -91,7 +95,7 @@ if in_balance_buffet > 0:
     in_balance_buffet_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_balance_buffet_water")
     total_score += in_balance_buffet_water *12   # Assuming each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 #DINING TABLES
-in_dine_tables = st.number_input("any plates on the dine tables?: ", min_value=0, step=1, key="in_dine_table")
+in_dine_tables = st.number_input("HOW MANY PLATES WERE ON THE DINING TABLES?: ", min_value=0, step=1, key="in_dine_table")
 if in_dine_tables > 0:
     in_dine_tables_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_dine_tables_salad")
     total_score += in_dine_tables_salad * 60  #  each salad plate is worth 50 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -107,7 +111,7 @@ if in_dine_tables > 0:
     if not (in_dine_tables_salad + in_dine_tables_pizza + in_dine_tables_sandwich) == in_dine_tables:
         st.write("the total amount of plates on the dine tables does not match the total amount of plates entered for each type. Please check your inputs.")
 #QUALITY CHECK
-in_quality_check = st.number_input("how many plates were in the quality check?: ", min_value=0, step=1)
+in_quality_check = st.number_input("HOW MANY PLATES WERE IN THE QUALITY CHECK?: ", min_value=0, step=1)
 if in_quality_check > 0:
     in_quality_check_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_quality_check_salad")
     total_score += in_quality_check_salad * 5  # Assuming each salad plate is worth 5 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -123,7 +127,7 @@ if in_quality_check > 0:
     if not (in_quality_check_salad + in_quality_check_pizza + in_quality_check_sandwich) == in_quality_check:
             st.write("the total amount of plates in the quality check does not match the total amount of plates entered for each type. Please check your inputs.")
 #RANDOM INDEPENDENT WATER
-independent_water = st.number_input("how many waters were independent (not on a plate)?: ", min_value=0, step=1)
+independent_water = st.number_input("HOW MANY WATERS WERE INDEPENDENT (NOT ON A PLATE)?: ", min_value=0, step=1)
 if independent_water > 0:
    qca_independent_water = st.number_input("how many were ALONE the quality check?: ", min_value=0, step=1, key="independent_water")
    total_score += qca_independent_water * 2  #  each independent water is worth 2 points 
@@ -132,36 +136,38 @@ if independent_water > 0:
    if not qca_independent_water + on_robot_field_independent_water == independent_water:
          st.write("the total amount of independent waters does not match the total amount of independent waters entered for each location. Please check your inputs.")
 #INGREDIENTS DROPPED
-if ingredients_dropped := st.checkbox("did we drop any ingredients?:", value=False):
-    lettuce_dropped = st.checkbox("did we drop the lettuce?: ", value=False)
+if ingredients_dropped := st.checkbox("DID WE DROP ANY INGREDIENTS?:", value=False):
+    lettuce_dropped = st.checkbox("did we drop the lettuce? 🥬: ", value=False)
     if lettuce_dropped == True:
         total_score += 4  #   dropped lettuce  adds 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    tomato_dropped = st.checkbox("did we drop the tomatoes?:", value=False)
+    tomato_dropped = st.checkbox("did we drop the tomatoes? 🍅: ", value=False)
     if tomato_dropped == True:
         total_score += 4  #   tomato adds 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    grain_dropped = st.checkbox("did we drop all the bread including on top?:", value=False)
+    grain_dropped = st.checkbox("did we drop all the bread including on top? 🍞: ", value=False)
     if grain_dropped == True:
         total_score += 8  #  grain adds 8 points 
-    fridge_ingredients = st.checkbox("did we drop all fridge ingredients?:", value=False)
+    fridge_ingredients = st.checkbox("did we drop all fridge ingredients? 🧊: ", value=False)
     if fridge_ingredients == True:
         total_score += 8  #  fridge ingredients adds 8 points 
-    drone_pulled = st.checkbox("did we pull the drone to the tape?:", value=False)
+    drone_pulled = st.checkbox("did we pull the drone to the tape? 🚁: ", value=False)
     if drone_pulled == True:
         total_score += 8  # Assuming drone pull adds 8 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
-    water_dropped = st.checkbox("did we drop the water?:", value=False)
+    water_dropped = st.checkbox("did we drop the water? 💧: ", value=False)
     if water_dropped == True:
         total_score += 4  #  water adds 4 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+#NOTES AREA
 st.metric(
     label="🏆 Total Score",#prettier than previous text
     value=total_score
 )
 notes = st.text_area("notes (optional):", placeholder="enter any notes here")
 
+#TEAM IDENTIFICATION
 Team = st.text_input("Enter your team number (or name/both):", placeholder="enter name and/or team number here")
 matching_team = teams_df[teams_df["Team_ID"].astype(str) == Team]
 
-# 3. Login (if registered) OR Sign Up (if new)
+# Login (if registered) OR Sign Up (if new)
 if not matching_team.empty:
     saved_pw = str(matching_team.iloc[0]["password"])
     entered_pw = st.text_input("Enter your team password:", type="password")
@@ -183,7 +189,7 @@ else:
 
 st.success(f"✅ Logged in as Team #{Team}")
 
-# 2. Save button
+# Save the score to Google Sheets
 if st.button("💾 click here to save, and see your results", type="primary", use_container_width=True):
     payload = {
         "Time": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -197,12 +203,20 @@ if st.button("💾 click here to save, and see your results", type="primary", us
         "in_dine_tables": in_dine_tables,
         "Team": Team,
         "Notes": notes,
+        "Quadrant": Quadrant
     }
     requests.post(WEB_APP_URL, json=payload)
     st.success(f"Saved {game_type} score for {driver} to Google Sheets!")
-    st.rerun()
+    
+       # Reset all inputs except your login state
+    ##for key in list(st.session_state.keys()):
+       # if key not in ["Team", "logged_in"]:  # <-- Keep whatever key(s) store your Team login
+      #      del st.session_state[key]
 
-# 3. Practice vs. Match Progress Graph
+    #returnn was here 
+
+
+# 3.Practice vs. Match Progress Graph
 if not df.empty:
     my_df = df[df["Team"].astype(str) == Team]
     st.divider()
@@ -212,6 +226,17 @@ if not df.empty:
     chart_data = my_df.pivot(index="Run", columns="Series", values="Total_Points")
     st.line_chart(chart_data)
     st.divider()
+
+
+
+if game_type == "finals":
+        st.subheader(f"📊 Total Scores for {game_type}")
+        # 1. Filter the data for just the selected game_type
+        filtered_df = df[df["Game_Type"] == game_type]
+        # 3. Calculate the average and display it
+        Total_SCORES = filtered_df["Total_Points"].sum()
+        st.metric(label="Total Score", value=f"{Total_SCORES:.2f}")
+else: # Normal game types (practice, qualifiers, semifinals, wildcard, website test)
     st.subheader(f"📊 Average Scores for {game_type} ignoring lowest score")
     # 1. Filter the data for just the selected game_type
     filtered_df = df[df["Game_Type"] == game_type]
@@ -219,11 +244,12 @@ if not df.empty:
     # 2. Sort scores highest-to-lowest and drop the single lowest score ([:-1])
     scores_without_lowest = filtered_df["Total_Points"].sort_values(ascending=False)[:-1]
 
-# 3. Calculate the average and display it
+    # 3. Calculate the average and display it
     avg_score = scores_without_lowest.mean()
     st.metric(label="Average Score", value=f"{avg_score:.2f}")
-
 st.divider()
+
+##if not PLAN TO PUT ALL OF THE NOTES WITH THE DATE THEY WROTE THEY NOTE ON HERE
 
 if Team == "2414":
    st.subheader (f"Legacy VS other teams {game_type} scores")
@@ -233,5 +259,37 @@ if Team == "2414":
        if len(s) > 1
        else s.mean()
    )
+   team_avgs = team_avgs.sort_values(ascending=False)
+   st.metric ("Top Team🥇", str(team_avgs.index[0]), f"{team_avgs.iloc[0]:.1f} avg pts")
    st.bar_chart(team_avgs, x_label="Team", y_label="Average Score")
+
+  
+   st.subheader("🧭 Best Quadrant & Top Driver")
+   
+   # Get Team 2414 rows that have a Quadrant saved
+   my_team = df[(df["Team"].astype(str) == "2414") & (df["Quadrant"].notna()) & (df["Quadrant"] != "")]
+
+
+   if not my_team.empty:
+        # 1. Find average points for each Quadrant (highest first)
+        quad_avgs = my_team.groupby("Quadrant")["Total_Points"].mean().sort_values(ascending=False)
+        best_quad = quad_avgs.index[0]
+        best_quad_avg = quad_avgs.iloc[0]
+
+        # 2. Find which Driver has the highest average in that Best Quadrant
+        quad_rows = my_team[my_team["Quadrant"] == best_quad]
+        driver_avgs = quad_rows.groupby("Driver")["Total_Points"].mean().sort_values(ascending=False)
+        best_driver = driver_avgs.index[0]
+        best_driver_avg = driver_avgs.iloc[0]
+
+        # 3. Show the results simply
+        col1, col2 = st.columns(2)
+        col1.metric("Best Quadrant", best_quad, f"{best_quad_avg:.1f} avg pts")
+        col2.metric(f"Best Driver in {best_quad}", best_driver, f"{best_driver_avg:.1f} avg pts")
+
+        st.bar_chart(quad_avgs)
+   else:
+        st.info("dumb dummy did not enter any quadrant data yet for team 2414, so no quadrant analysis can be done.")
+
+
 st.write("Built by Team 2414 (Legacy) for BEST teams — individual logs stay private to your team passcode, and aggregate tournament averages help benchmark the field.")
