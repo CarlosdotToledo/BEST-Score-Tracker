@@ -49,16 +49,16 @@ with col3:
 #HEATING PLATES   
 heating_plates = st.number_input("HOW MANY PLATES WERE ON THE WARMER?: ", min_value=0, step=1)
 if heating_plates > 0:
-    heating_plates_salad = st.number_input("how many were salad?: ", min_value=0, step=1)
+    heating_plates_salad = st.number_input("how many were salad? 🥗: ", min_value=0, step=1)
     total_score = heating_plates_salad * 15  # Assuming each salad plate is worth 15 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    heating_plates_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1)
+    heating_plates_pizza = st.number_input("how many were pizza? 🍕: ", min_value=0, step=1)
     total_score += heating_plates_pizza * 35  # Assuming each pizza plate is worth 10 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    heating_plates_sandwich = st.number_input("how many were sandwiches?: ", min_value=0, step=1)
+    heating_plates_sandwich = st.number_input("how many were sandwiches? 🥪: ", min_value=0, step=1)
     total_score += heating_plates_sandwich * 55  # Assuming each sandwich plate is worth 15 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    heating_plates_water = st.number_input("any water on the plates?: ", min_value=0, step=1)
+    heating_plates_water = st.number_input("any water on the plates? 💧: ", min_value=0, step=1)
     total_score += heating_plates_water * 12  # Assuming each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     if not (heating_plates_salad + heating_plates_pizza + heating_plates_sandwich) == heating_plates:
@@ -66,16 +66,16 @@ if heating_plates > 0:
 #ON ROBOT OR IN FIELD
 on_robot_field = st.number_input("HOW MANY PLATES WERE ON THE ROBOT OR IN THE FIELD?: ", min_value=0, step=1)
 if on_robot_field > 0:
-    on_robot_field_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="on_robot_field_salad")
+    on_robot_field_salad = st.number_input("how many were salad? 🥗: ", min_value=0, step=1, key="on_robot_field_salad")
     total_score += on_robot_field_salad * 10  #  each salad plate is worth 10 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    on_robot_field_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="on_robot_field_pizza")
+    on_robot_field_pizza = st.number_input("how many were pizza? 🍕: ", min_value=0, step=1, key="on_robot_field_pizza")
     total_score += on_robot_field_pizza * 30  #  each pizza plate is worth 30 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    on_robot_field_sandwich = st.number_input("how many were sandwiches?: ", min_value=0, step=1, key="on_robot_field_sandwich")
+    on_robot_field_sandwich = st.number_input("how many were sandwiches? 🥪: ", min_value=0, step=1, key="on_robot_field_sandwich")
     total_score += on_robot_field_sandwich * 50  #  each sandwich plate is worth 50 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    on_robot_field_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="on_robot_field_water")
+    on_robot_field_water = st.number_input("any water on the plates? 💧: ", min_value=0, step=1, key="on_robot_field_water")
     total_score += on_robot_field_water * 12  # each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     if not (on_robot_field_salad + on_robot_field_pizza + on_robot_field_sandwich) == on_robot_field:
@@ -83,46 +83,46 @@ if on_robot_field > 0:
 #BALANCE BUFFET
 in_balance_buffet = st.number_input("HOW MANY PLATES WERE ON THE BALANCE BUFFET?: ", min_value=0, step=1)
 if in_balance_buffet > 0:
-    in_balance_buffet_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_balance_buffet_salad")
+    in_balance_buffet_salad = st.number_input("how many were salad? 🥗: ", min_value=0, step=1, key="in_balance_buffet_salad")
     total_score += in_balance_buffet_salad * 25  #  each salad plate is worth 30 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_balance_buffet_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="in_balance_buffet_pizza")
+    in_balance_buffet_pizza = st.number_input("how many were pizza? 🍕: ", min_value=0, step=1, key="in_balance_buffet_pizza")
     total_score += in_balance_buffet_pizza * 45  # Assuming each pizza plate is worth 35 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_balance_buffet_sandwich = st.number_input("how many were sandwiches?: ", min_value=0, step=1, key="in_balance_buffet_sandwich")
+    in_balance_buffet_sandwich = st.number_input("how many were sandwiches? 🥪: ", min_value=0, step=1, key="in_balance_buffet_sandwich")
     total_score += in_balance_buffet_sandwich * 65  # Assuming each sandwich plate is worth 65 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_balance_buffet_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_balance_buffet_water")
+    in_balance_buffet_water = st.number_input("any water on the plates? 💧: ", min_value=0, step=1, key="in_balance_buffet_water")
     total_score += in_balance_buffet_water *12   # Assuming each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 #DINING TABLES
 in_dine_tables = st.number_input("HOW MANY PLATES WERE ON THE DINING TABLES?: ", min_value=0, step=1, key="in_dine_table")
 if in_dine_tables > 0:
-    in_dine_tables_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_dine_tables_salad")
+    in_dine_tables_salad = st.number_input("how many were salad? 🥗: ", min_value=0, step=1, key="in_dine_tables_salad")
     total_score += in_dine_tables_salad * 60  #  each salad plate is worth 50 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_dine_tables_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="in_dine_tables_pizza")
+    in_dine_tables_pizza = st.number_input("how many were pizza? 🍕: ", min_value=0, step=1, key="in_dine_tables_pizza")
     total_score += in_dine_tables_pizza * 80  # Assuming each pizza plate is worth 80 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_dine_tables_sandwich = st.number_input("how many were sandwiches?: ", min_value=0, step=1, key="in_dine_tables_sandwich")
+    in_dine_tables_sandwich = st.number_input("how many were sandwiches? 🥪: ", min_value=0, step=1, key="in_dine_tables_sandwich")
     total_score += in_dine_tables_sandwich * 100  # Assuming each sandwich plate is worth 100 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_dine_tables_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_dine_tables_water")
+    in_dine_tables_water = st.number_input("any water on the plates? 💧: ", min_value=0, step=1, key="in_dine_tables_water")
     total_score += in_dine_tables_water * 12  # Assuming each water plate is worth 12 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
     if not (in_dine_tables_salad + in_dine_tables_pizza + in_dine_tables_sandwich) == in_dine_tables:
         st.write("the total amount of plates on the dine tables does not match the total amount of plates entered for each type. Please check your inputs.")
 #QUALITY CHECK
 in_quality_check = st.number_input("HOW MANY PLATES WERE IN THE QUALITY CHECK?: ", min_value=0, step=1)
 if in_quality_check > 0:
-    in_quality_check_salad = st.number_input("how many were salad?: ", min_value=0, step=1, key="in_quality_check_salad")
+    in_quality_check_salad = st.number_input("how many were salad? 🥗: ", min_value=0, step=1, key="in_quality_check_salad")
     total_score += in_quality_check_salad * 5  # Assuming each salad plate is worth 5 points!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     
-    in_quality_check_pizza = st.number_input("how many were pizza?: ", min_value=0, step=1, key="in_quality_check_pizza")
+    in_quality_check_pizza = st.number_input("how many were pizza? 🍕: ", min_value=0, step=1, key="in_quality_check_pizza")
     total_score += in_quality_check_pizza * 15  # Assuming each pizza plate is worth 15 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_quality_check_sandwich = st.number_input("how many were sandwiches?: ", min_value=0, step=1, key="in_quality_check_sandwich")
+    in_quality_check_sandwich = st.number_input("how many were sandwiches? 🥪: ", min_value=0, step=1, key="in_quality_check_sandwich")
     total_score += in_quality_check_sandwich * 25  # Assuming each sandwich plate is worth 25 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    in_quality_check_water = st.number_input("any water on the plates?: ", min_value=0, step=1, key="in_quality_check_water")
+    in_quality_check_water = st.number_input("any water on the plates? 💧: ", min_value=0, step=1, key="in_quality_check_water")
     total_score += in_quality_check_water * 6  # Assuming each water plate is worth 2 points !!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!
     if not (in_quality_check_salad + in_quality_check_pizza + in_quality_check_sandwich) == in_quality_check:
             st.write("the total amount of plates in the quality check does not match the total amount of plates entered for each type. Please check your inputs.")
@@ -219,8 +219,9 @@ if st.button("💾 click here to save, and see your results", type="primary", us
 # 3.Practice vs. Match Progress Graph
 if not df.empty:
     my_df = df[df["Team"].astype(str) == Team]
+    team_df = df[df["Team"].astype(str) == Team]
     st.divider()
-    st.subheader("📈 Driver Progress: Practice vs. Match")
+    st.subheader("📈Practice/Match History")
     my_df["Series"] = my_df["Driver"] + " (" + my_df["Game_Type"] + ")"
     my_df["Run"] = my_df.groupby("Series").cumcount() + 1
     chart_data = my_df.pivot(index="Run", columns="Series", values="Total_Points")
@@ -237,7 +238,7 @@ if game_type == "finals":
         Total_SCORES = filtered_df["Total_Points"].sum()
         st.metric(label="Total Score", value=f"{Total_SCORES:.2f}")
 else: # Normal game types (practice, qualifiers, semifinals, wildcard, website test)
-    st.subheader(f"📊 Average Scores for {game_type} ignoring lowest score")
+    st.subheader(f"📊 Average Scores for {game_type} excluding lowest score")
     # 1. Filter the data for just the selected game_type
     filtered_df = df[df["Game_Type"] == game_type]
 
@@ -246,27 +247,82 @@ else: # Normal game types (practice, qualifiers, semifinals, wildcard, website t
 
     # 3. Calculate the average and display it
     avg_score = scores_without_lowest.mean()
-    st.metric(label="Average Score", value=f"{avg_score:.2f}")
+    st.metric(label="Average Score excluding lowest score", value=f"{avg_score:.2f}")
+
+st.subheader("📝 Recent Team Notes")
+
+notes_df = team_df[team_df["Notes"].str.strip() != ""]
+notes_df["Time"] = pd.to_datetime(notes_df["Time"], utc=True)
+
+notes_df["Time"] = (
+    notes_df["Time"]
+    .dt.tz_convert("America/Chicago")
+    .dt.strftime("%m/%d/%Y %I:%M %p")
+)
+if not notes_df.empty:
+    st.dataframe(
+        notes_df[["Time", "Driver", "Notes"]]
+        .sort_values("Time", ascending=False),
+        hide_index=True,
+        use_container_width=True
+    )
+else:
+    st.info("No notes have been added yet.")
 st.divider()
 
+st.subheader("🏆 Driver leaderboard")
+
+
+
+if not team_df.empty:
+    leaderboard = (
+    team_df.groupby("Driver")["Total_Points"]
+    .max()
+    .sort_values(ascending=False)
+    .reset_index()
+    )
+
+    leaderboard.columns = ["Driver", "Best Score"]
+
+    leaderboard.insert(0, "Rank", range(1, len(leaderboard) + 1))
+
+    leaderboard["Rank"] = leaderboard["Rank"].replace({
+        1: "🥇",
+        2: "🥈",
+        3: "🥉"
+    })
+
+    st.dataframe(
+        leaderboard,
+        hide_index=True,
+        use_container_width=True
+    )
+else:
+    st.info("No scores have been saved yet.")
 ##if not PLAN TO PUT ALL OF THE NOTES WITH THE DATE THEY WROTE THEY NOTE ON HERE
+st.divider()
+
 
 if Team == "2414":
-   st.subheader (f"Legacy VS other teams {game_type} scores")
-   mode_df = df[df["Game_Type"] == game_type] 
-   team_avgs = mode_df.groupby("Team")["Total_Points"].apply(
+   HEADING = st.header("📊 Legacy Exclusive Area Below")
+   st.divider()
+   if not df.empty:
+       st.subheader (f"Legacy VS other teams {game_type} scores")
+       mode_df = df[df["Game_Type"] == game_type] 
+       team_avgs = mode_df.groupby("Team")["Total_Points"].apply(
        lambda s: s.sort_values(ascending=False)[:-1].mean()
        if len(s) > 1
        else s.mean()
-   )
-   team_avgs = team_avgs.sort_values(ascending=False)
-   st.metric ("Top Team🥇", str(team_avgs.index[0]), f"{team_avgs.iloc[0]:.1f} avg pts")
-   st.bar_chart(team_avgs, x_label="Team", y_label="Average Score")
-
+       )
+       team_avgs = team_avgs.sort_values(ascending=False)
+       st.metric ("Top Team🥇", str(team_avgs.index[0]), f"{team_avgs.iloc[0]:.1f} avg pts")
+       st.bar_chart(team_avgs, x_label="Team", y_label="Average Score")
+   else:
+        st.write("There will be a legacy vs other teams graph here with other teams scores")
   
    st.subheader("🧭 Best Quadrant & Top Driver")
    
-   # Get Team 2414 rows that have a Quadrant saved
+     # Get Team 2414 rows that have a Quadrant saved
    my_team = df[(df["Team"].astype(str) == "2414") & (df["Quadrant"].notna()) & (df["Quadrant"] != "")]
 
 
